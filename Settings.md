@@ -1,0 +1,112 @@
+# Settings
+
+All PF2e Afflictioner settings are GM-only and can be found under **Game Settings > Configure Settings > Module Settings > PF2e Afflictioner**.
+
+---
+
+## World Settings
+
+### Show Visual Indicators
+
+**Default:** Enabled
+
+When enabled, tokens with active afflictions display a subtle red tint. This provides a quick visual cue to the GM that a token is afflicted. Disabling this removes the visual effect without affecting tracking.
+
+---
+
+### Auto-Detect Afflictions
+
+**Default:** Enabled
+
+When enabled, the module monitors chat messages for poison, disease, and curse items being used. When detected, it automatically parses the affliction data and shows an **"Apply Affliction to Target"** button in chat.
+
+Disable this if you want to apply all afflictions manually via the [Affliction Manager](Affliction-Manager).
+
+See [Auto-Detection](Auto-Detection) for how detection works.
+
+---
+
+### Auto-Prompt Saves (Out of Combat)
+
+**Default:** Disabled
+
+When enabled, the module uses world time to prompt saves even when the party is not in combat. Saves are triggered based on the affliction's stage duration (e.g., every 10 minutes for a slow-acting disease).
+
+When disabled, saves are only prompted during combat (on the afflicted token's turn).
+
+> **Note:** This requires the PF2e system's world time to be advancing. It works best with the "Simple Calendar" or similar time-tracking module.
+
+---
+
+### Integrate with Storyframe
+
+**Default:** Disabled
+
+When enabled, the module will route save prompts through the [Storyframe](https://foundryvtt.com/packages/storyframe) module (if installed and active). This allows Storyframe to intercept rolls for narrative framing.
+
+This setting has no effect if Storyframe is not installed.
+
+---
+
+### Require Save Confirmation
+
+**Default:** Disabled
+
+When enabled, after a player rolls a save, the GM receives a **"Apply Consequences"** button in a confirmation chat message before the save result is actually applied. This pause allows the GM to:
+
+- Let the player spend a **Hero Point** to reroll.
+- Override the result for narrative reasons.
+- Verify the roll before the game state changes.
+
+Until the GM clicks "Apply Consequences", the save button in the original message is locked for all clients.
+
+See [Saving Throws — Save Confirmation](Saving-Throws#save-confirmation) for full details.
+
+---
+
+### Anonymize Save Messages
+
+**Default:** Disabled
+
+When enabled, players see only a generic "Save Required" message in chat without knowing the name, type, or stage of the affliction. The GM still sees full details.
+
+Useful for:
+- Mysterious afflictions the characters haven't identified.
+- Building tension when players don't know what's affecting them.
+
+---
+
+### GM Rolls Mysterious Saves
+
+**Default:** Disabled
+
+When enabled, the initial save for an affliction is rolled secretly by the GM rather than prompted to the player. The GM sees the result; players only see a notification.
+
+Useful for afflictions the character would not know they were exposed to (e.g., a slow-acting poison added to their food).
+
+---
+
+### Use Application Initiative
+
+**Default:** Disabled
+
+When enabled, instead of saves triggering on the afflicted token's initiative turn, they trigger on the initiative value at which the affliction was applied.
+
+This follows a stricter reading of PF2e rules where afflictions act on their own independent initiative. Use this if your table prefers that interpretation.
+
+---
+
+## Custom Affliction Definitions
+
+At the bottom of the settings panel, a **"Manage Custom Afflictions"** button opens the [Edited Afflictions Manager](Affliction-Editor#edited-afflictions-manager). This shows all custom-edited affliction definitions, lets you edit or delete them, and allows exporting/importing definition sets.
+
+---
+
+## Hidden Settings
+
+These settings are managed internally and do not appear in the UI:
+
+| Setting Key | Purpose |
+| --- | --- |
+| `editedAfflictions` | Stores all custom/edited affliction definitions as world-level data |
+| `communityDataVersion` | Tracks which version of the bundled community data has been imported |
