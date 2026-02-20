@@ -32,16 +32,16 @@ The **Edited Afflictions Manager** lists all saved custom definitions. Open it v
 
 ### Top-Level Fields
 
-| Field | Description |
-| --- | --- |
-| **Name** | Display name of the affliction |
-| **Type** | `poison`, `disease`, or `curse` |
-| **DC** | The save DC |
-| **Save Type** | `fortitude`, `will`, or `reflex` |
-| **Onset** | Optional onset period (value + unit) |
-| **Max Duration** | Optional maximum duration (value + unit) |
-| **Virulent** | Whether this affliction has the virulent trait |
-| **Multiple Exposure** | Whether and how re-exposure is handled |
+| Field                 | Description                                    |
+| --------------------- | ---------------------------------------------- |
+| **Name**              | Display name of the affliction                 |
+| **Type**              | `poison`, `disease`, or `curse`                |
+| **DC**                | The save DC                                    |
+| **Save Type**         | `fortitude`, `will`, or `reflex`               |
+| **Onset**             | Optional onset period (value + unit)           |
+| **Max Duration**      | Optional maximum duration (value + unit)       |
+| **Virulent**          | Whether this affliction has the virulent trait |
+| **Multiple Exposure** | Whether and how re-exposure is handled         |
 
 ### Onset and Duration Units
 
@@ -57,20 +57,19 @@ Each stage is edited separately using the **Stage Editor**, accessible from with
 
 ### Stage Fields
 
-| Field | Description |
-| --- | --- |
-| **Stage Number** | The stage index (1, 2, 3, etc.) |
-| **Duration** | How long this stage lasts before the next save |
-| **Conditions** | List of conditions applied at this stage |
-| **Damage** | Persistent damage applied at this stage |
-| **Weakness** | Weakness granted at this stage |
-| **Effects Text** | Free-text description of stage effects |
-| **Requires Manual Handling** | If checked, the GM is reminded to apply effects manually |
-| **Is Dead** | If checked, reaching this stage applies the dying/dead state |
+| Field            | Description                                    |
+| ---------------- | ---------------------------------------------- |
+| **Stage Number** | The stage index (1, 2, 3, etc.)                |
+| **Duration**     | How long this stage lasts before the next save |
+| **Conditions**   | List of conditions applied at this stage       |
+| **Damage**       | Persistent damage applied at this stage        |
+| **Weakness**     | Weakness granted at this stage                 |
+| **Effects Text** | Free-text description of stage effects         |
 
 ### Adding Conditions
 
 In the Stage Editor, add conditions by entering:
+
 - The condition name (must match a valid PF2e condition slug, e.g., `sickened`, `enfeebled`, `blinded`).
 - The value (for valued conditions). Leave blank for valueless conditions.
 
@@ -79,12 +78,14 @@ Multiple conditions can be added per stage.
 ### Adding Persistent Damage
 
 Enter the damage formula and damage type, e.g.:
+
 - `2d6` with type `poison`
 - `1d4` with type `fire`
 
 ### Adding Weakness
 
 Enter the weakness type and value, e.g.:
+
 - Type: `fire`, Value: `5`
 
 ---
@@ -134,9 +135,9 @@ This is also how community-contributed definitions are distributed — see [Comm
 
 Definition keys are used to match a custom definition to the correct affliction:
 
-| Source | Key Format |
-| --- | --- |
-| Item with UUID | The UUID string (e.g., `Compendium.pf2e.equipment-srd.Item.XXXX`) |
-| Manual / no UUID | `{name}_{type}_{dc}` (e.g., `Black_Adder_Venom_poison_18`) |
+| Source           | Key Format                                                        |
+| ---------------- | ----------------------------------------------------------------- |
+| Item with UUID   | The UUID string (e.g., `Compendium.pf2e.equipment-srd.Item.XXXX`) |
+| Manual / no UUID | `{name}_{type}_{dc}` (e.g., `Black_Adder_Venom_poison_18`)        |
 
 If the key matches, the custom definition is used. Otherwise, the module falls back to auto-parsing.
