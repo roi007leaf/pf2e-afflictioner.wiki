@@ -43,6 +43,8 @@ The **Edited Afflictions Manager** lists all saved custom definitions. Open it v
 | **Virulent**          | Whether this affliction has the virulent trait |
 | **Multiple Exposure** | Whether and how re-exposure is handled         |
 
+> **Note on Save Type:** This field is stored on the definition but does not currently affect which save is rolled. The module always prompts a Fortitude save regardless of the value set here.
+
 ### Onset and Duration Units
 
 Supported time units: `round`, `minute`, `hour`, `day`, `week`

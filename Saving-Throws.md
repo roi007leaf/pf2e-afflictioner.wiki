@@ -4,15 +4,9 @@ PF2e Afflictioner automates the timing, prompting, and resolution of affliction 
 
 ---
 
-## Save Types
+## Save Type
 
-Each affliction specifies a save type, typically one of:
-
-- **Fortitude** — Most poisons and diseases
-- **Will** — Most curses
-- **Reflex** — Uncommon, some environmental afflictions
-
-The save type is parsed from the item and displayed in all save prompts.
+All affliction saves use **Fortitude**. The module always prompts a Fortitude save regardless of affliction type. The save button calls `actor.saves.fortitude.roll()` in every case, and all chat prompts display "Roll Fortitude Save".
 
 ---
 
@@ -21,7 +15,7 @@ The save type is parsed from the item and displayed in all save prompts.
 When an affliction is first applied, the target may need an **initial saving throw** to resist the affliction entirely:
 
 1. The module creates a chat message prompting the target to roll.
-2. The appropriate save type and DC are shown.
+2. The Fortitude DC is shown.
 3. The target rolls (either the player or the GM for NPCs).
 4. The module compares the total to the DC.
 
@@ -34,7 +28,12 @@ When an affliction is first applied, the target may need an **initial saving thr
 
 ### Mysterious Initial Save
 
-If **GM Rolls Mysterious Saves** is enabled, the initial save is rolled privately by the GM. Players only see a vague notification that a save was made. This is useful for afflictions the character doesn't know they were exposed to.
+If **GM Rolls Mysterious Initial Saves** is enabled, the initial save for certain afflictions is rolled privately by the GM. Players never see the save request. This only triggers for afflictions that are considered "mysterious" by the module:
+
+- Afflictions with an **onset period** (the target wouldn't feel effects immediately), or
+- Afflictions whose **Stage 1 has no mechanical effects** (conditions, damage, or weakness)
+
+For all other afflictions, even with this setting enabled, the normal save prompt is shown to the player.
 
 ---
 

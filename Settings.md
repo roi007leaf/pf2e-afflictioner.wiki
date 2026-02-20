@@ -71,18 +71,24 @@ See [Saving Throws — Save Confirmation](Saving-Throws#save-confirmation) for f
 When enabled, players see only a generic "Save Required" message in chat without knowing the name, type, or stage of the affliction. The GM still sees full details.
 
 Useful for:
+
 - Mysterious afflictions the characters haven't identified.
 - Building tension when players don't know what's affecting them.
 
 ---
 
-### GM Rolls Mysterious Saves
+### GM Rolls Mysterious Initial Saves
 
 **Default:** Disabled
 
-When enabled, the initial save for an affliction is rolled secretly by the GM rather than prompted to the player. The GM sees the result; players only see a notification.
+When enabled, the initial save for **mysterious afflictions** is rolled secretly by the GM rather than prompted to the player. Players never see the save request at all. An affliction is considered mysterious if:
 
-Useful for afflictions the character would not know they were exposed to (e.g., a slow-acting poison added to their food).
+- It has an **onset period** (effects aren't immediate), or
+- Its **Stage 1 has no mechanical effects** (no conditions, damage, or weakness)
+
+For all other afflictions, this setting has no effect — the normal save prompt is shown to the player.
+
+Useful for afflictions the character would not know they were exposed to (e.g., a slow-acting poison with an onset period added to their food).
 
 ---
 

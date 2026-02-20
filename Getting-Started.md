@@ -6,7 +6,7 @@ This page walks through the typical workflow for using PF2e Afflictioner at the 
 
 ## The Basic Flow
 
-```
+```text
 Item rolled in chat
       ↓
 Module auto-detects affliction
@@ -51,7 +51,7 @@ You can manually add any affliction:
 
 ### Via Drag and Drop
 
-Drag a poison/disease/curse item from an actor's inventory or a compendium directly onto the open **Affliction Manager** window to apply it to the current token.
+Drag a poison or disease item from an actor's inventory or a compendium directly onto the open **Affliction Manager** window to apply it to the current token. Curse-only items are not accepted via drag-and-drop — add them through the **Add Affliction** dialog instead.
 
 ---
 

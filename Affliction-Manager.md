@@ -106,4 +106,6 @@ This means the manager stays current without requiring manual refreshes.
 
 ## Drag and Drop Support
 
-You can drag a poison, disease, or curse item directly from an actor sheet or compendium and drop it onto the Affliction Manager to add it to the current token. The module will parse the item and populate the affliction definition automatically.
+You can drag a poison or disease item directly from an actor sheet or compendium and drop it onto the Affliction Manager to add it to the current token. The module will parse the item and populate the affliction definition automatically.
+
+> **Note:** Curse-only items are not accepted via drag-and-drop. The Manager validates that the item has the `poison` or `disease` trait. Curse items must be added through the **Add Affliction** dialog instead.

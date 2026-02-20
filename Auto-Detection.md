@@ -39,7 +39,7 @@ It works with:
 When an affliction is detected, the module attempts to parse:
 
 - **DC** — From the item's system data or from the description text
-- **Save type** — Fortitude, Will, Reflex
+- **Save type** — Always Fortitude (the module always prompts a Fortitude save)
 - **Onset** — e.g., "Onset 1 minute" parsed from description
 - **Max duration** — e.g., "Maximum duration 6 rounds"
 - **Stages** — Each stage's conditions, damage, weakness, and duration
