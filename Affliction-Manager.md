@@ -9,7 +9,7 @@ The Affliction Manager is the central UI for viewing and controlling all active 
 There are two ways to open the Affliction Manager:
 
 1. **Token HUD:** Right-click any token and click the **biohazard (☣) icon** in the HUD. This opens the manager filtered to that token's afflictions.
-2. **Macro / API:** Call `game.modules.get('pf2e-afflictioner').api.openManager()` from a macro. Optionally pass a token ID to filter: `openManager(tokenId)`.
+2. **Macro / API:** Call `game.modules.get('pf2e-afflictioner').api.openManager()` from a macro. Optionally pass a token ID to filter: `openManager({ filterTokenId: tokenId })`.
 
 ---
 
@@ -61,7 +61,7 @@ Manually advances the affliction to the next stage. The old stage's effects are 
 
 ### Regress Stage
 
-Manually moves the affliction back one stage. Useful if the GM decides to override a save result or apply an item effect. If regressed to Stage 0, the affliction is cured and removed.
+Manually moves the affliction back one stage. Useful if the GM decides to override a save result or apply an item effect. Manual regression cannot reduce the stage below Stage 1 — a notification is shown if attempted. To cure the affliction entirely, use **Remove Affliction** instead.
 
 ---
 

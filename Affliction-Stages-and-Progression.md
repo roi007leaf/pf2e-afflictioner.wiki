@@ -97,17 +97,22 @@ When a token is exposed to the same affliction a second time while already affli
 
 ### Poisons
 
-Re-exposure to the same poison while already afflicted advances the current stage by 1 (as if failing a save).
+For poisons, re-exposure still triggers an **initial saving throw** against the same DC:
+
+- **Success or Critical Success:** No additional effect.
+- **Failure:** The existing poison stage advances by 1.
+- **Critical Failure:** The existing poison stage advances by 2.
+
+The new exposure does not create a separate affliction entry — instead it modifies the existing one.
 
 ### Diseases and Curses
 
-Re-exposure depends on the affliction's specific multiple exposure rule (if defined). Common rules:
+For diseases and curses, re-exposure behavior depends entirely on whether the affliction has a `multipleExposure` definition (parsed from the item's description text):
 
-- **Ignore** — A second exposure has no effect if already afflicted.
-- **Advance** — Treat the re-exposure as a failure (advance 1 stage).
-- **Custom rule** — Some afflictions define their own rule in the description.
+- **No `multipleExposure` defined:** Re-exposure has no effect. A notification is shown informing the GM.
+- **`multipleExposure` defined:** The current stage is immediately advanced by `stageIncrease` (a value parsed from the description, e.g., "advance 1 stage"). If the affliction also defines a `minStage`, re-exposure only applies if the current stage is at or above that minimum.
 
-The module parses the "Multiple Exposure" section of the item description if present. If no rule is found, diseases and curses default to ignoring re-exposure.
+The module parses patterns like "each time you're exposed, increase stage by 1" or "multiple exposures advance the stage by 2" from the description text to populate the `multipleExposure` definition.
 
 ---
 

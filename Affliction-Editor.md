@@ -94,7 +94,7 @@ Enter the weakness type and value, e.g.:
 
 When you save an edited definition:
 
-1. The module generates a **definition key** based on the affliction's source UUID (if available) or `name_type_dc`.
+1. The module generates a **definition key** based on the affliction's source UUID (if available) or `custom-{name}-{type}` (lowercase, hyphen-separated, no DC).
 2. The definition is stored in the world settings under `editedAfflictions`.
 3. Any future application of the same affliction (by UUID or key match) will use the custom definition instead of parsing from the item.
 4. The definition is tagged with who edited it and when.
@@ -135,9 +135,9 @@ This is also how community-contributed definitions are distributed — see [Comm
 
 Definition keys are used to match a custom definition to the correct affliction:
 
-| Source           | Key Format                                                        |
-| ---------------- | ----------------------------------------------------------------- |
-| Item with UUID   | The UUID string (e.g., `Compendium.pf2e.equipment-srd.Item.XXXX`) |
-| Manual / no UUID | `{name}_{type}_{dc}` (e.g., `Black_Adder_Venom_poison_18`)        |
+| Source | Key Format |
+| --- | --- |
+| Item with UUID | The UUID string (e.g., `Compendium.pf2e.equipment-srd.Item.XXXX`) |
+| Manual / no UUID | `custom-{name}-{type}` (e.g., `custom-black-adder-venom-poison`) |
 
-If the key matches, the custom definition is used. Otherwise, the module falls back to auto-parsing.
+The name component is lowercased with spaces replaced by hyphens. The DC is **not** included in the key. If the key matches, the custom definition is used. Otherwise, the module falls back to auto-parsing.

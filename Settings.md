@@ -92,7 +92,7 @@ Useful for afflictions the character would not know they were exposed to (e.g., 
 
 When enabled, instead of saves triggering on the afflicted token's initiative turn, they trigger on the initiative value at which the affliction was applied.
 
-This follows a stricter reading of PF2e rules where afflictions act on their own independent initiative. Use this if your table prefers that interpretation.
+This is an unofficial rule (not explicitly stated in the PF2e rulebook) where afflictions act on their own independent initiative. Use this if your table prefers that interpretation.
 
 ---
 

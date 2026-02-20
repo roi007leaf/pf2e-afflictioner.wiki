@@ -51,7 +51,7 @@ You can manually add any affliction:
 
 ### Via Drag and Drop
 
-Drag a poison/disease/curse item from an actor's inventory or a compendium directly onto a token to apply it.
+Drag a poison/disease/curse item from an actor's inventory or a compendium directly onto the open **Affliction Manager** window to apply it to the current token.
 
 ---
 

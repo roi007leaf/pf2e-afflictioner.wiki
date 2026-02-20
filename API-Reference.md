@@ -16,13 +16,14 @@ const api = game.modules.get('pf2e-afflictioner').api;
 
 ## Methods
 
-### `openManager(tokenId?)`
+### `openManager(options?)`
 
 Opens the [Affliction Manager](Affliction-Manager) UI.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `tokenId` | `string` | No | If provided, the manager opens filtered to this token's afflictions |
+| `options` | `object` | No | Options object |
+| `options.filterTokenId` | `string` | No | If provided, the manager opens filtered to this token's afflictions |
 
 **Example:**
 ```js
@@ -30,7 +31,7 @@ Opens the [Affliction Manager](Affliction-Manager) UI.
 api.openManager();
 
 // Open filtered to a specific token
-api.openManager(canvas.tokens.controlled[0].id);
+api.openManager({ filterTokenId: canvas.tokens.controlled[0].id });
 ```
 
 ---
@@ -43,7 +44,7 @@ Returns all active afflictions for a token.
 | --- | --- | --- | --- |
 | `token` | `TokenDocument` | Yes | The token to query |
 
-**Returns:** `Array<AfflictionData>` — An array of affliction objects.
+**Returns:** `Record<string, AfflictionData>` — An object keyed by affliction ID.
 
 **Example:**
 ```js
@@ -76,12 +77,12 @@ Adds a new affliction to a token.
 | `token` | `TokenDocument` | Yes | The target token |
 | `data` | `AfflictionData` | Yes | The affliction data object |
 
-**Returns:** `Promise<string>` — The ID of the newly created affliction.
+**Returns:** `Promise<void>`
 
 **Example:**
 ```js
 const token = canvas.tokens.controlled[0].document;
-const id = await api.addAffliction(token, {
+await api.addAffliction(token, {
   name: 'Black Adder Venom',
   type: 'poison',
   dc: 18,
@@ -90,6 +91,7 @@ const id = await api.addAffliction(token, {
     { number: 2, conditions: [{ name: 'sickened', value: 2 }], duration: { value: 1, unit: 'round' } }
   ]
 });
+// Note: the affliction ID is generated internally; supply it via afflictionData.id if needed
 ```
 
 ---
@@ -191,12 +193,17 @@ Triggers a treatment Medicine check prompt.
 
 Returns all tokens in the current scene that have at least one active affliction.
 
-**Returns:** `TokenDocument[]`
+**Returns:** `{ token: Token, afflictions: Record<string, AfflictionData> }[]`
+
+Each entry contains the placeable `Token` object and the full `afflictions` record for that token.
 
 **Example:**
 ```js
-const afflictedTokens = api.getTokensWithAfflictions();
-console.log(`${afflictedTokens.length} tokens are afflicted.`);
+const results = api.getTokensWithAfflictions();
+console.log(`${results.length} tokens are afflicted.`);
+for (const { token, afflictions } of results) {
+  console.log(token.name, Object.keys(afflictions).length, 'affliction(s)');
+}
 ```
 
 ---
@@ -228,7 +235,12 @@ The core data structure used throughout the API:
   onset: { value: number, unit: string, isDice: boolean } | null,
   maxDuration: { value: number, unit: string } | null,
   isVirulent: boolean,
-  multipleExposure: { enabled: boolean, rule: string } | null,
+  multipleExposure: {
+    enabled: boolean,
+    stageIncrease: number,           // How many stages re-exposure advances
+    minStage: number | null,         // Minimum current stage required for re-exposure to apply
+    rawText: string                  // Raw text from description
+  } | null,
 
   // Stages
   stages: [
@@ -237,7 +249,7 @@ The core data structure used throughout the API:
       effects: string,               // HTML description
       rawText: string,
       duration: { value: number, unit: string, isDice: boolean },
-      damage: [{ types: string[], value: string }],
+      damage: [{ formula: string, type: string, isChoice?: boolean, alternativeType?: string }],
       conditions: [{ name: string, value: number | null }],
       weakness: [{ type: string, value: number }],
       requiresManualHandling: boolean,
