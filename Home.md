@@ -2,7 +2,7 @@
 
 **PF2e Afflictioner** is a FoundryVTT module that fully automates affliction management for the Pathfinder 2e system. It handles poisons, diseases, and curses according to official PF2e rules — including automatic save prompts, stage progression, condition stacking, treatment, and counteraction.
 
-> **Current Version:** 1.0.2 | **Requires:** FoundryVTT v13+, PF2e System v7.0.0+
+> **Current Version:** 1.4.0 | **Requires:** FoundryVTT v13+, PF2e System v7.0.0+
 
 ---
 
@@ -15,7 +15,9 @@ Without this module, tracking afflictions in PF2e requires the GM to manually re
 - **Prompts** saves at the right time (on the token's turn in combat, or via world time)
 - **Applies** stage effects (conditions, damage, weakness) automatically
 - **Handles** treatment via Medicine checks and counteraction via spells
-- **Visualizes** afflicted tokens with an indicator icon
+- **Coats** weapons with injury poisons, with duration tracking and auto-expiration
+- **Automates** PF2e feats (Fast Recovery, Pernicious Poison, Toxicologist, Vishkanya venoms, and more)
+- **Visualizes** afflicted tokens with tint, monitor panel, and token tools integration
 
 ---
 
@@ -33,6 +35,8 @@ Without this module, tracking afflictions in PF2e requires the GM to manually re
 | [Conditions & Effects](Conditions-and-Effects) | How conditions, damage, and weakness are applied |
 | [Treatment](Treatment-and-Medicine) | Medicine checks for treating afflictions |
 | [Counteract](Counteract) | Counteracting afflictions with spells |
+| [Weapon Coating](Weapon-Coating) | Applying poisons to weapons with duration tracking |
+| [Feat Support](Feat-Support) | Automated PF2e feat integration |
 | [Affliction Editor](Affliction-Editor) | Creating and editing custom affliction definitions |
 | [Community Afflictions](Community-Afflictions) | Auto-imported bundled affliction data |
 | [API Reference](API-Reference) | Public API for macro and module authors |
@@ -51,6 +55,8 @@ Without this module, tracking afflictions in PF2e requires the GM to manually re
 - **Save Confirmation** — optional GM review before applying save consequences (useful for Hero Points)
 - **Treatment bonuses** from Medicine checks (+4/+2/0/−2 by degree)
 - **Counteract** support following official counteract rules (rank comparison, degree comparison)
+- **Weapon Coating** — apply injury poisons to piercing/slashing weapons with configurable duration and auto-expiration
+- **Feat Automation** — Blowgun Poisoner, Fast Recovery, Pernicious Poison, Toxicologist, and Vishkanya venoms
 - **Community Afflictions** — bundled definitions that auto-import and can be customized
 - **Anonymization** — hide affliction name and stage from players
 - **Mysterious saves** — GM secretly rolls initial saves for unknown afflictions

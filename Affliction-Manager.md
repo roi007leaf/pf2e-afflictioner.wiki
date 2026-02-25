@@ -6,16 +6,28 @@ The Affliction Manager is the central UI for viewing and controlling all active 
 
 ## Opening the Manager
 
-There are two ways to open the Affliction Manager:
+There are three ways to open the Affliction Manager:
 
 1. **Token HUD:** Right-click any token and click the **biohazard (☣) icon** in the HUD. This opens the manager filtered to that token's afflictions.
-2. **Macro / API:** Call `game.modules.get('pf2e-afflictioner').api.openManager()` from a macro. Optionally pass a token ID to filter: `openManager({ filterTokenId: tokenId })`.
+2. **Token Tools Button:** If the [Use Token Tools Button](Settings#use-token-tools-button) setting is enabled, the biohazard button appears in the left-side scene controls instead of the HUD. It glows red when the selected token has active afflictions.
+3. **Macro / API:** Call `game.modules.get('pf2e-afflictioner').api.openManager()` from a macro. Optionally pass a token ID to filter: `openManager({ filterTokenId: tokenId })`.
+
+---
+
+## Tabs
+
+The Affliction Manager has two tabs:
+
+- **Afflictions** — view and manage active afflictions on tokens (the default view, described below).
+- **Coatings** — view and manage weapon coatings. Shows all active coatings across tokens in the scene, with controls to remove coatings or apply new ones. See [Weapon Coating](Weapon-Coating) for details.
+
+The Coatings tab displays a badge count when active coatings exist.
 
 ---
 
 ## Overview
 
-The manager displays a list of all afflictions for the selected token (or all tokens in the scene if opened without a filter). Each affliction entry shows:
+The Afflictions tab displays a list of all afflictions for the selected token (or all tokens in the scene if opened without a filter). Each affliction entry shows:
 
 - **Name** and **type** (poison / disease / curse)
 - **Current stage** and total number of stages
@@ -109,3 +121,15 @@ This means the manager stays current without requiring manual refreshes.
 You can drag a poison or disease item directly from an actor sheet or compendium and drop it onto the Affliction Manager to add it to the current token. The module will parse the item and populate the affliction definition automatically.
 
 > **Note:** Curse-only items are not accepted via drag-and-drop. The Manager validates that the item has the `poison` or `disease` trait. Curse items must be added through the **Add Affliction** dialog instead.
+
+---
+
+## Affliction Monitor
+
+The **Affliction Monitor** is a floating biohazard icon that appears at the corner of the screen when any token in the scene has active afflictions. It shows:
+
+- A **badge count** of total active afflictions.
+- A **pulsing animation** when an affliction needs attention (save overdue, onset expired, or duration exceeded).
+- A **hover tooltip** listing affliction names, current stage, token names, and time until next save.
+
+Click the monitor to open the Affliction Manager. The monitor is draggable (position persists across sessions) and only appears when the [Show Visual Indicators](Settings#show-visual-indicators) setting is enabled.

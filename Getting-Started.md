@@ -117,9 +117,37 @@ An affliction ends when:
 
 ---
 
+## Weapon Coating
+
+The module also handles applying injury poisons to weapons:
+
+1. When a poison is used via chat (auto-detected or Vishkanya Envenom), a **"Coat Weapon"** button appears.
+2. Click it to select a piercing or slashing weapon to coat.
+3. If **Prompt Coating Duration** is enabled, choose how long the coating lasts.
+4. The coating is consumed on the next successful hit, automatically applying the affliction to the target.
+5. Coatings appear on a visual effect on the actor and in the **Coatings tab** of the Affliction Manager.
+
+See [Weapon Coating](Weapon-Coating) for full details.
+
+---
+
+## Feat Automation
+
+The module automatically detects and applies several PF2e feats:
+
+- **Fast Recovery** — reduces stage progression on successful saves.
+- **Pernicious Poison** — deals automatic poison damage on non-crit-success saves.
+- **Blowgun Poisoner** — downgrades save degree on critical success with blowgun poisons.
+- **Toxicologist** — offers poison-to-acid damage swap on coatings.
+- **Vishkanya Envenom** — builds venom data from actor's tier and coats weapons.
+
+See [Feat Support](Feat-Support) for full details.
+
+---
+
 ## Visual Indicators
 
-Tokens with active afflictions display a subtle **red tint** to make them easy to identify at a glance. The GM can also use the **Affliction Monitor** indicator at the bottom of the screen to quickly see all afflicted tokens in the scene.
+Tokens with active afflictions display a subtle **red tint** to make them easy to identify at a glance. The **Affliction Monitor** (a floating biohazard icon) shows at the corner of the screen with a badge count and hover tooltip for all afflicted tokens. See [Affliction Manager — Affliction Monitor](Affliction-Manager#affliction-monitor).
 
 ---
 
@@ -128,4 +156,5 @@ Tokens with active afflictions display a subtle **red tint** to make them easy t
 - Enable **Save Confirmation** if your players use Hero Points frequently — it lets you pause before applying consequences.
 - Enable **Anonymize Save Messages** if you don't want players to know what affliction they're fighting.
 - Use the **Affliction Editor** to customize bundled definitions or create new ones for homebrew poisons.
+- Enable **Use Token Tools Button** to move the manager button to the scene controls sidebar.
 - The **Biohazard button** on the token HUD is only visible to the GM.

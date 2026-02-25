@@ -102,6 +102,36 @@ This is an unofficial rule (not explicitly stated in the PF2e rulebook) where af
 
 ---
 
+### Use Token Tools Button
+
+**Default:** Disabled (requires reload)
+
+When enabled, the Affliction Manager button moves from the Token HUD to the **Token Tools sidebar** (the left-side scene controls). The button appears only when a token is selected and glows red when the selected token has active afflictions.
+
+Useful if you prefer the sidebar over the right-click HUD, or if you have many HUD buttons from other modules.
+
+---
+
+### Prompt Coating Duration
+
+**Default:** Enabled
+
+When enabled, the GM is prompted to choose how long each weapon coating lasts whenever a poison is applied to a weapon. Available durations include:
+
+- **Unlimited** (until consumed on a hit)
+- **Start of Next Turn**
+- **End of Next Turn**
+- **1 Minute**
+- **10 Minutes**
+- **1 Hour**
+- **Custom** (enter any number + unit)
+
+When disabled, all coatings last indefinitely until consumed by a successful hit.
+
+See [Weapon Coating](Weapon-Coating) for full details.
+
+---
+
 ## Custom Affliction Definitions
 
 At the bottom of the settings panel, a **"Manage Custom Afflictions"** button opens the [Edited Afflictions Manager](Affliction-Editor#edited-afflictions-manager). This shows all custom-edited affliction definitions, lets you edit or delete them, and allows exporting/importing definition sets.
